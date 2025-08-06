@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UPSC EPFO EO Guide</title>
+    <!-- 1. Load Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 2. Load React libraries -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <!-- 3. Load Babel to transpile JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        /* Add a basic font and background color */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Kalam&display=swap');
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f1f5f9; /* A light slate color */
+        }
+    </style>
+</head>
+<body>
+    <!-- 4. This is where your React app will be rendered -->
+    <div id="root"></div>
+
+    <!-- 5. Your React component code goes here -->
+    <script type="text/babel">
+        // --- Icon Components for a cleaner UI ---
+        const Icon = ({ path, className = "w-6 h-6" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className}>
+                {path}
+            </svg>
+        );
+
+        const SummaryIcon = () => <Icon path={<path d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />} />;
+        const PencilIcon = () => <Icon path={<path d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />} />;
+        const TargetIcon = () => <Icon path={<path fillRule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm.75 4.75a.75.75 0 00-1.5 0v4.59L8.03 8.03a.75.75 0 00-1.06 1.06l3.5 3.5a.75.75 0 001.06 0l3.5-3.5a.75.75 0 00-1.06-1.06L12.75 11.59V7z" clipRule="evenodd" />} />;
+        const DeepDiveIcon = () => <Icon path={<path fillRule="evenodd" d="M11.04 4.5A5.94 5.94 0 006 9.75a6.164 6.164 0 001.03 3.5c.22.37.46.72.72 1.05a.75.75 0 001.2-.9c-.2-.26-.39-.53-.56-.8a4.664 4.664 0 01-.69-2.85c0-2.2 1.45-4.04 3.44-4.62a.75.75 0 00.56-1.38zM12.96 4.5a.75.75 0 00-.56 1.38c1.99.58 3.44 2.42 3.44 4.62 0 1.1-.3 2.13-.81 3a.75.75 0 001.06 1.06c.6-.9 1-2.07 1-3.31a5.94 5.94 0 00-4.94-5.25zM12 21a8.957 8.957 0 01-4.5-1.28c-1.12-.6-2.13-1.4-3-2.38a.75.75 0 111.12-1.02c.78.86 1.68 1.57 2.7 2.1a7.457 7.457 0 007.36 0c1.02-.53 1.92-1.24 2.7-2.1a.75.75 0 111.12 1.02c-.87.98-1.88 1.78-3 2.38A8.957 8.957 0 0112 21z" clipRule="evenodd" />} />;
+        const NewspaperIcon = () => <Icon path={<path fillRule="evenodd" d="M2.25 5.25a3 3 0 013-3h13.5a3 3 0 013 3v10.5a3 3 0 01-3 3H5.25a3 3 0 01-3-3V5.25zm3.563.878A2.25 2.25 0 017.5 4.5h12a2.25 2.25 0 012.25 2.25v10.5a2.25 2.25 0 01-2.25 2.25H7.5a2.25 2.25 0 01-1.688-.75l.001-.001H18a.75.75 0 000-1.5H8.25a.75.75 0 010-1.5H18a.75.75 0 000-1.5H8.25a.75.75 0 010-1.5H18a.75.75 0 000-1.5h-1.5A.75.75 0 0015 8.25v-1.5a.75.75 0 00-.75-.75H5.813zM5.25 8.25a.75.75 0 00-.75.75v6a.75.75 0 00.75.75h1.5a.75.75 0 00.75-.75v-6a.75.75 0 00-.75-.75h-1.5z" clipRule="evenodd" />} />;
+        const NotesIcon = () => <Icon path={<path fillRule="evenodd" d="M4 4.5A2.5 2.5 0 016.5 2H18a2.5 2.5 0 012.5 2.5v14.25a.75.75 0 01-1.5 0V4.5a1 1 0 00-1-1H6.5a1 1 0 00-1 1v15a2.5 2.5 0 002.5 2.5h10.5a.75.75 0 010 1.5H8A4 4 0 014 19.5V4.5z" clipRule="evenodd" />} />;
+        const LinkIcon = () => <Icon path={<path d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />} />;
+        const BeginnerIcon = () => <Icon path={<path fillRule="evenodd" d="M12.983 3.963a.75.75 0 011.034.025l6 5.25a.75.75 0 01-.025 1.034l-6 5.25a.75.75 0 11-.984-1.118L17.93 10.5 13.01 6.31a.75.75 0 01-.025-1.034zM3 3.75A.75.75 0 013.75 3h10.5a.75.75 0 010 1.5H3.75A.75.75 0 013 3.75zM3 7.5A.75.75 0 013.75 7.5h7.5a.75.75 0 010 1.5h-7.5A.75.75 0 013 7.5zM3 11.25A.75.75 0 013.75 11.25h4.5a.75.75 0 010 1.5h-4.5a.75.75 0 01-.75-.75zM3 15A.75.75 0 013.75 14.25h10.5a.75.75 0 010 1.5H3.75A.75.75 0 013 15z" clipRule="evenodd" />} />;
+
+        // Main App Component
+        const App = () => {
+            // State for language selection
+            const [language, setLanguage] = React.useState('en'); // 'en' for English, 'hi-en' for Hinglish
+
+            // State to manage the currently selected topic's content
+            const [selectedTopic, setSelectedTopic] = React.useState(null);
+            const [loading, setLoading] = React.useState(false);
+            const [error, setError] = React.useState(null);
+            const [currentTopicDetails, setCurrentTopicDetails] = React.useState(null);
+
+            // State for loading screen content
+            const [currentFact, setCurrentFact] = React.useState('');
+            const [currentQuote, setCurrentQuote] = React.useState('');
+            const [currentTerm, setCurrentTerm] = React.useState(null);
+
+            // State for all generative features
+            const [mainsAnswer, setMainsAnswer] = React.useState('');
+            const [generatingMainsAnswer, setGeneratingMainsAnswer] = React.useState(false);
+            const [mainsAnswerError, setMainsAnswerError] = React.useState(null);
+
+            const [pyqQuestions, setPyqQuestions] = React.useState([]);
+            const [generatingPyqs, setGeneratingPyqs] = React.useState(false);
+            const [pyqsError, setPyqsError] = React.useState(null);
+            
+            const [deepDiveContent, setDeepDiveContent] = React.useState('');
+            const [generatingDeepDive, setGeneratingDeepDive] = React.useState(false);
+            const [deepDiveError, setDeepDiveError] = React.useState(null);
+            
+            const [currentAffairs, setCurrentAffairs] = React.useState([]);
+            const [generatingCurrentAffairs, setGeneratingCurrentAffairs] = React.useState(false);
+            const [currentAffairsError, setCurrentAffairsError] = React.useState(null);
+
+            const [progressiveSummary, setProgressiveSummary] = React.useState([]);
+            const [generatingSummary, setGeneratingSummary] = React.useState(false);
+            const [summaryError, setSummaryError] = React.useState(null);
+
+            const [handwrittenNotes, setHandwrittenNotes] = React.useState('');
+            const [generatingNotes, setGeneratingNotes] = React.useState(false);
+            const [notesError, setNotesError] = React.useState(null);
+
+            const [interlinkages, setInterlinkages] = React.useState([]);
+            const [generatingInterlinkages, setGeneratingInterlinkages] = React.useState(false);
+            const [interlinkagesError, setInterlinkagesError] = React.useState(null);
+
+            const [beginnerExplanation, setBeginnerExplanation] = React.useState('');
+            const [generatingExplanation, setGeneratingExplanation] = React.useState(false);
+            const [explanationError, setExplanationError] = React.useState(null);
+
+            const uiText = {
+                en: { appTitle: "UPSC EPFO EO Guide", loading: "Generating content...", errorTitle: "Error:", selectTopic: "Select a topic from the syllabus to begin.", summaryTitle: "Progressive Summary", generateSummary: "✨ Generate Progressive Summary", handwrittenNotesTitle: "Concise Handwritten Notes", generateNotes: "✨ Generate Handwritten Notes", deepDiveTitle: "Deep Dive Analysis", generateDeepDive: "✨ Generate Deep Dive", currentAffairsTitle: "Current & Developmental Issues", fetchCurrentAffairs: "✨ Fetch Latest Issues", fetchingCurrentAffairs: "Fetching news...", interviewQATitle: "Interview-Style Q&A", generateInterviewQA: "✨ Generate an Interview Q&A", pyqsTitle: "UPSC EPFO EO PYQs", generatePyqs: "✨ Generate PYQs", interlinkagesTitle: "Syllabus Interlinkages", generateInterlinkages: "✨ Find Linked Topics", generatingInterlinkages: "Finding links...", funFact: "Fact:", motivation: "Stay Motivated:", termOfTheDay: "Term of the Day:", discussionAnalysis: "Discussion & Option Analysis", discussionApproach: "Discussion & Answer Approach", beginnerExplainerTitle: "Beginner's Explainer", explainFromZero: "✨ Explain from Zero", explainingFromZero: "Explaining...", },
+                'hi-en': { appTitle: "UPSC EPFO EO Guide", loading: "Content generate ho raha hai...", errorTitle: "Error:", selectTopic: "Shuru karne ke liye syllabus se ek topic chunein.", summaryTitle: "Progressive Summary", generateSummary: "✨ Progressive Summary Banayein", handwrittenNotesTitle: "Concise Handwritten Notes", generateNotes: "✨ Handwritten Notes Banayein", deepDiveTitle: "Deep Dive Analysis", generateDeepDive: "✨ Deep Dive Banayein", currentAffairsTitle: "Current & Developmental Issues", fetchCurrentAffairs: "✨ Naye Issues Laayein", fetchingCurrentAffairs: "Khabarein laa rahe hain...", interviewQATitle: "Interview-Style Q&A", generateInterviewQA: "✨ Interview Q&A Banayein", pyqsTitle: "UPSC EPFO EO PYQs", generatePyqs: "✨ PYQs Banayein", interlinkagesTitle: "Syllabus Interlinkages", generateInterlinkages: "✨ Jude hue Topics Khojein", generatingInterlinkages: "Links khoj rahe hain...", funFact: "Tathy:", motivation: "Prerit Rahein:", termOfTheDay: "Aaj ka Shabd:", discussionAnalysis: "Charcha aur Vikalp Vishleshan", discussionApproach: "Charcha aur Uttar Drishtikon", beginnerExplainerTitle: "Beginner's Explainer", explainFromZero: "✨ Zero se Samjhaein", explainingFromZero: "Samjha rahe hain...", }
+            };
+
+            const funFacts = [ "The Employees' Provident Fund Organisation (EPFO) was established in 1952.", "The concept of 'Social Security' is mentioned in the Directive Principles of State Policy in the Indian Constitution.", "The First National Commission on Labour was set up in 1966 under the chairmanship of Justice P.B. Gajendragadkar.", "The 'Going Concern' concept is a fundamental assumption in accounting.", "The Battle of Plassey in 1757 is often considered a starting point for British rule in India." ];
+            const motivationalQuotes = [ "Success is the sum of small efforts, repeated day in and day out.", "The only place where success comes before work is in the dictionary.", "Believe you can and you're halfway there.", "The harder you work for something, the greater you'll feel when you achieve it.", "Don't stop when you're tired. Stop when you're done." ];
+            const subjectTerms = [ { term: "Trade Union", definition: "An organization of workers who have come together to achieve common goals such as protecting the integrity of their trade, improving safety standards, and attaining better wages, benefits, and working conditions." }, { term: "Social Security", definition: "A system of public provision for the economic and social welfare of individuals and families, especially through pensions, health insurance, and unemployment benefits." }, { term: "Ledger", definition: "A book or collection of accounts in which account transactions are recorded. Each account has an opening or carry-forward balance, and would record transactions as either a debit or credit in separate columns and the ending or closing balance." }, { term: "Writ", definition: "A formal written order issued by a body with administrative or judicial jurisdiction; in modern practice, this is generally a court. Writs like Habeas Corpus, Mandamus, Certiorari are crucial in Indian Polity." }, { term: "Subrogation", definition: "An insurance principle where the insurer steps into the shoes of the insured to recover the loss from a third party who is responsible for the damage." } ];
+
+            const epfoSyllabus = [
+                { id: 'eng', title: 'General English', source: "Wren & Martin, Objective General English by S.P. Bakshi", topics: [ { id: 'eng1', name: 'Vocabulary & Grammar Fundamentals' }, { id: 'eng2', name: 'One Word Substitution & Para Jumbles' }, { id: 'eng3', name: 'Active-Passive Voice & Sentence Structure' }, { id: 'eng4', name: 'Synonyms & Antonyms' }, { id: 'eng5', name: 'Parts of Speech (Nouns, Pronouns, Verbs etc.)' }, { id: 'eng6', name: 'Subject-Verb Agreement' }, { id: 'eng7', name: 'Tenses, Modals, Prepositions, Conjunctions' }, { id: 'eng8', name: 'Reading Comprehension' }, { id: 'eng9', name: 'Idioms and Phrases' }, ] },
+                { id: 'history_culture', title: 'Indian Culture, Heritage & Freedom Movements', source: "Spectrum (Modern History), Nitin Singhania (Art & Culture)", topics: [ { id: 'hc1', name: 'Decline of Mughals & Rise of Regional Powers' }, { id: 'hc2', name: 'Advent of Europeans & Rise of British Power' }, { id: 'hc3', name: 'Revolt of 1857' }, { id: 'hc4', name: 'Rise of Nationalism & Formation of INC' }, { id: 'hc5', name: 'Swadeshi Movement & Rise of Extremism' }, { id: 'hc6', name: 'Gandhian Era (1917-1947)' }, { id: 'hc7', name: 'Socio-Religious Reform Movements' }, { id: 'hc8', name: 'Indian Architecture, Sculpture & Temples' }, { id: 'hc9', name: 'Indian Music, Dance, Paintings & Literature' }, ] },
+                { id: 'pdg', title: 'Population, Development & Globalization', source: "NCERTs, Shankar IAS Environment book", topics: [ { id: 'pdg1', name: 'Population Attributes & Distribution (Global & India)' }, { id: 'pdg2', name: 'Census 2011 Key Data' }, { id: 'pdg3', name: 'Concept of Development & Human Development Index (HDI)' }, { id: 'pdg4', name: 'Globalization: Meaning, Triggers & Impact' }, ] },
+                { id: 'polity', title: 'Governance & Constitution of India', source: "M. Laxmikanth's Indian Polity", topics: [ { id: 'pol1', name: 'Constitutional Framework & Preamble' }, { id: 'pol2', name: 'Fundamental Rights, DPSP & Fundamental Duties' }, { id: 'pol3', name: 'Union & State Executive' }, { id: 'pol4', name: 'Parliament & State Legislature' }, { id: 'pol5', name: 'Judiciary in India' }, { id: 'pol6', name: 'Constitutional & Non-Constitutional Bodies' }, { id: 'pol7', name: 'Local Governments (Panchayati Raj & Municipalities)' }, { id: 'pol8', name: 'Centre-State Relations' }, ] },
+                { id: 'economy', title: 'Present Trends in Indian Economy', source: "Sanjiv Verma, Ramesh Singh, Economic Survey, Budget", topics: [ { id: 'eco1', name: 'Demand, Supply & Elasticity' }, { id: 'eco2', name: 'Measurement of Growth (National Income)' }, { id: 'eco3', name: 'Poverty Alleviation & Employment Generation' }, { id: 'eco4', name: 'Monetary Policy & Inflation' }, { id: 'eco5', name: 'Fiscal Policy & Budgeting' }, { id: 'eco6', name: 'Balance of Payments (BoP) & International Institutions' }, { id: 'eco7', name: 'Industrial & Labour Policy' }, ] },
+                { id: 'acc_audit', title: 'Accounting & Auditing', source: "NCERT Class 11th & 12th Accountancy, Standard Auditing Books", topics: [ { id: 'aa1', name: 'Introduction to Accounting & Theory Base' }, { id: 'aa2', name: 'Recording of Transactions (Journal, Ledger)' }, { id: 'aa3', name: 'Preparation of Final Accounts & Ratio Analysis' }, { id: 'aa4', name: 'Bills of Exchange & Accounting Standards' }, { id: 'aa5', name: 'Auditing: Nature, Scope & Planning' }, { id: 'aa6', name: 'Vouching, Verification & Company Audit' }, ] },
+                { id: 'ir_ll', title: 'Industrial Relations & Labour Laws', source: "Piyali Ghosh, Sheetal Kapoor, Labour Ministry Website", topics: [ { id: 'irll1', name: 'Overview of Industrial Relations & Trade Unions' }, { id: 'irll2', name: 'Collective Bargaining & Industrial Disputes' }, { id: 'irll3', name: 'Wages, Labour Welfare & Workers Participation' }, { id: 'irll4', name: 'Payment of Wages Act & Minimum Wages Act' }, { id: 'irll5', name: 'Factories Act & Industrial Disputes Act' }, { id: 'irll6', name: 'The Four New Labour Codes' }, ] },
+                { id: 'ss', title: 'Social Security in India', source: "Ministry of Labour & Employment, Scheme Documents", topics: [ { id: 'ss1', name: 'Concept of Social Security & Schemes (APY, PM-SYM)' }, { id: 'ss2', name: 'Employees’ Provident Fund (EPF) Act, 1952' }, { id: 'ss3', name: 'Employees’ State Insurance (ESI) Act, 1948' }, { id: 'ss4', name: 'Maternity Benefit Act & Payment of Gratuity Act' }, { id: 'ss5', name: 'Unorganised Workers Social Security Act, 2008' }, ] },
+                { id: 'insurance', title: 'Insurance', source: "IRDAI Website, NCERT, Standard Insurance Books", topics: [ { id: 'ins1', name: 'Basic Concepts & Principles of Insurance' }, { id: 'ins2', name: 'Types of Life Insurance (Term, ULIP, Pension)' }, { id: 'ins3', name: 'Types of General Insurance (Motor, Home, Fire)' }, { id: 'ins4', name: 'Insurance as a part of Social Security' }, ] },
+                { id: 'science_comp', title: 'General & Computer Science', source: "NCERTs (6-10), Lucent's Computer", topics: [ { id: 'sc1', name: 'Physics: Basics & Applications' }, { id: 'sc2', name: 'Chemistry: Basics & Applications' }, { id: 'sc3', name: 'Biology: Basics & Human Body' }, { id: 'sc4', name: 'Introduction to Computers & Hardware/Software' }, { id: 'sc5', name: 'Operating Systems & Computer Networks' }, ] },
+                { id: 'quant_reasoning', title: 'Quantitative Aptitude & Mental Ability', source: "Quantitative Aptitude by R.S. Aggarwal", topics: [ { id: 'qr1', name: 'Number System, Percentage, Profit & Loss' }, { id: 'qr2', name: 'Ratio, Average, Time & Work, Time & Distance' }, { id: 'qr3', name: 'Mensuration & Data Interpretation' }, { id: 'qr4', name: 'Coding-Decoding, Blood Relations, Syllogism' }, { id: 'qr5', name: 'Direction Sense, Ranking, Clocks & Calendar' }, { id: 'qr6', name: 'Statistical Concepts (Mean, Median, Mode, SD)' }, ] },
+                { id: 'ca', title: 'Current Affairs', source: "The Hindu, PIB, Yojana Magazine", topics: [ { id: 'ca1', name: 'Government Schemes & Policies' }, { id: 'ca2', name: 'National & International Organizations' }, { id: 'ca3', name: 'Defence, Environment & Sports News' }, { id: 'ca4', name: 'Awards, Appointments & Important Days' }, ] },
+            ];
+            
+            const clearAllContent = () => {
+                setMainsAnswer(''); setMainsAnswerError(null);
+                setPyqQuestions([]); setPyqsError(null);
+                setDeepDiveContent(''); setDeepDiveError(null);
+                setCurrentAffairs([]); setCurrentAffairsError(null);
+                setProgressiveSummary([]); setSummaryError(null);
+                setHandwrittenNotes(''); setNotesError(null);
+                setInterlinkages([]); setInterlinkagesError(null);
+                setBeginnerExplanation(''); setExplanationError(null);
+            };
+
+            const fetchTopicContent = async (topicId, topicName, source) => {
+                setCurrentFact(funFacts[Math.floor(Math.random() * funFacts.length)]);
+                setCurrentQuote(motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)]);
+                setCurrentTerm(subjectTerms[Math.floor(Math.random() * subjectTerms.length)]);
+                
+                setLoading(true);
+                setError(null);
+                clearAllContent();
+                setCurrentTopicDetails({ topicId, topicName, source });
+                setSelectedTopic({ topicName }); 
+                setLoading(false);
+            };
+
+            const generateWithGemini = async ({ prompt, setLoading, setData, setError, schema = null, isGlobal = false }) => {
+                if (!currentTopicDetails && !isGlobal) {
+                    setError('Please select a topic first.');
+                    return;
+                }
+                setLoading(true);
+                setData(schema ? [] : ''); 
+                setError(null);
+
+                try {
+                    let chatHistory = [{ role: "user", parts: [{ text: prompt }] }];
+                    const payload = { contents: chatHistory };
+
+                    if (schema) {
+                        payload.generationConfig = {
+                            responseMimeType: "application/json",
+                            responseSchema: schema
+                        };
+                    }
+
+                    const apiKey = ""; 
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                    
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`API request failed with status ${response.status}`);
+                    }
+
+                    const result = await response.json();
+
+                    if (result.candidates && result.candidates[0]?.content?.parts?.[0]) {
+                        const part = result.candidates[0].content.parts[0];
+                        if (schema) {
+                            const parsedJson = JSON.parse(part.text);
+                            setData(parsedJson.data || parsedJson.summaryPoints || parsedJson);
+                        } else {
+                            setData(part.text);
+                        }
+                    } else {
+                        throw new Error('Failed to generate content. The response was empty or malformed.');
+                    }
+                } catch (err) {
+                    setError(`An error occurred: ${err.message}. Please try again.`);
+                } finally {
+                    setLoading(false);
+                }
+            };
+            
+            const generateProgressiveSummary = () => {
+                if (!currentTopicDetails) return;
+                const prompt = language === 'en' ? `Act as an expert explaining the UPSC EPFO EO topic "${currentTopicDetails.topicName}". Generate a comprehensive, progressive summary in 15 to 20 detailed bullet points. Start with foundational concepts and gradually build up to more advanced, analytical points based on sources like ${currentTopicDetails.source}. Each point should explain a concept clearly. Use single asterisks to highlight *keywords*. Format as a JSON object with a single key 'summaryPoints' containing an array of strings.` : `Ek expert ke roop mein UPSC EPFO EO ke topic "${currentTopicDetails.topicName}" ko samjhaein. 15 se 20 vistrit bullet points mein ek vyaapak, progressive summary generate karein. Mool avdharnaon se shuruaat karein aur dheere-dheere ${currentTopicDetails.source} jaise sroton par aadharit adhik unnat, vishleshanatmak binduon tak pahunchein. Har bindu ko ek avdharna saaf saaf samjhana chahiye. *Mukhya shabdon* ko single asterisks se highlight karein. Output ko 'summaryPoints' naamak ek key ke saath ek JSON object ke roop mein format karein, jisme strings ka ek array ho.`;
+                generateWithGemini({ prompt, setLoading: setGeneratingSummary, setData: setProgressiveSummary, setError: setSummaryError, schema: { type: "OBJECT", properties: { "summaryPoints": { "type": "ARRAY", "items": { "type": "STRING" } } } } });
+            };
+
+            const generateHandwrittenNotes = () => {
+                if (!currentTopicDetails) return;
+                const prompt = language === 'en' ? `Generate a detailed yet concise, point-wise summary for the UPSC EPFO EO topic "${currentTopicDetails.topicName}" suitable for quick revision. The summary should be in structured bullet points, around 150-200 words, highlighting crucial keywords, concepts, and key data points or legal provisions. The tone should be like a personal handwritten note.` : `UPSC EPFO EO ke topic "${currentTopicDetails.topicName}" ke liye quick revision hetu ek vistrit lekin sankshipt, point-wise summary generate karein. Summary structured bullet points mein, lagbhag 150-200 shabdon ki honi chahiye, jisme kewal sabse mahatvapurna keywords, concepts, aur mukhya data points ya kanooni pravdhanon ko highlight kiya gaya ho. Tone ek personal handwritten note jaisa hona chahiye.`;
+                generateWithGemini({ prompt, setLoading: setGeneratingNotes, setData: setHandwrittenNotes, setError: setNotesError });
+            };
+
+            const generateDeepDive = () => {
+                if (!currentTopicDetails) return;
+                const prompt = language === 'en' ? `Act as a subject matter expert for UPSC EPFO aspirants. For the topic "${currentTopicDetails.topicName}", provide a "Deep Dive Analysis" in about 200-250 words. This should go beyond simple facts and offer a critical perspective, connecting the topic to its practical implications, recent amendments, or socio-economic relevance. It must include relevant *examples* and use single asterisks to highlight important *keywords*. The tone should be analytical.` : `Ek UPSC EPFO aspirant ke liye vishay visheshagya ke roop mein kaam karein. Topic "${currentTopicDetails.topicName}" par, lagbhag 200-250 shabdon mein ek "Deep Dive Analysis" pradaan karein. Yeh sirf tathyon se aage jaana chahiye aur ek aalochnatmak drishtikon prastut karna chahiye, topic ko uske vyavaharik prabhavon, haal ke sanshodhanon, ya samajik-aarthik prasangikta se jodna. Isme prasangik *udaharan* shamil hone chahiye aur *mahatvapurna shabdon* ko single asterisks se highlight kiya jaana chahiye. Tone vishleshanatmak hona chahiye.`;
+                generateWithGemini({ prompt, setLoading: setGeneratingDeepDive, setData: setDeepDiveContent, setError: setDeepDiveError });
+            };
+
+            const fetchCurrentAffairs = () => {
+                const prompt = `Act as a news analyst for UPSC aspirants. For the topic "${currentTopicDetails.topicName}", generate 2 highly relevant, recent, and plausible news summaries. These should be analytical and connect to the core concepts of the topic. Use single asterisks to highlight *keywords*. Format as a JSON object with a 'data' key containing an array of objects, each with 'title', 'source' (a plausible news source), and 'summary'.`;
+                const schema = { type: "OBJECT", properties: { "data": { type: "ARRAY", items: { type: "OBJECT", properties: { "title": { "type": "STRING" }, "source": { "type": "STRING" }, "summary": { "type": "STRING" } }, required: ["title", "source", "summary"] } } } };
+                generateWithGemini({ prompt, setLoading: setGeneratingCurrentAffairs, setData: setCurrentAffairs, setError: setCurrentAffairsError, schema, isGlobal: true });
+            };
+
+            const generateInterviewAnswer = () => {
+                if (!currentTopicDetails) return;
+                const prompt = language === 'en' ? `Generate one UPSC EPFO EO interview-style question for the topic: "${currentTopicDetails.topicName}". The question should be analytical or opinion-based. Then, provide a detailed, structured model answer for it, including key points to cover and a balanced perspective. Use single asterisks to highlight *keywords*. The entire output should be a single block of text starting with "Q:"` : `Topic "${currentTopicDetails.topicName}" ke liye ek UPSC EPFO EO interview-style question generate karein. Question analytical ya opinion-based hona chahiye. Phir, uske liye ek detailed, structured model answer dein, jisme cover karne ke liye mukhya bindu aur ek santulit drishtikon shamil ho. *Mukhya shabdon* ko single asterisks se highlight karein. Poora output "Q:" se shuru hone wala ek single block of text hona chahiye.`;
+                generateWithGemini({ prompt, setLoading: setGeneratingMainsAnswer, setData: setMainsAnswer, setError: setMainsAnswerError });
+            };
+
+            const generateBeginnerExplainer = () => {
+                if (!currentTopicDetails) return;
+                const prompt = language === 'en' ? `Act as a teacher explaining the UPSC EPFO topic "${currentTopicDetails.topicName}" to a complete beginner. Start from zero, assuming no prior knowledge. Explain the 'what', 'why', and 'how' in a simple, step-by-step narrative. Use relatable analogies and real-world examples. The explanation should be detailed (around 300-400 words) and conceptually clear. Use single asterisks to highlight *keywords*.` : `Ek teacher ke roop mein UPSC EPFO ke topic "${currentTopicDetails.topicName}" ko ek bilkul naye student ko samjhaein. Bilkul zero se shuru karein, yeh maante hue ki use pehle se kuch nahi pata. 'Kya', 'kyon', aur 'kaise' ko ek saral, step-by-step kahani mein samjhaein. Aasani se samajh aane wale analogies aur real-world udaharanon ka prayog karein. Explanation vistrit (lagbhag 300-400 shabdon mein) aur conceptually saaf hona chahiye. *Mukhya shabdon* ko single asterisks se highlight karein.`;
+                generateWithGemini({ prompt, setLoading: setGeneratingExplanation, setData: setBeginnerExplanation, setError: setExplanationError });
+            };
+
+            const generateInterlinkages = () => {
+                if (!currentTopicDetails) return;
+                const prompt = language === 'en' ? `For the UPSC EPFO topic "${currentTopicDetails.topicName}", identify 3-4 other topics from the EPFO syllabus that are conceptually interlinked. For each linked topic, provide a brief (1-2 sentence) explanation of the connection (e.g., how labour laws are a form of social security, how accounting principles apply to PF trusts). Format as a JSON array of objects, each with 'topic' and 'connection'.` : `UPSC EPFO ke topic "${currentTopicDetails.topicName}" ke liye, syllabus se 3-4 aise anya topics ko pehchanein jo concept ke star par jude hue hain. Har jude hue topic ke liye, unke beech ke sambandh ka ek sankshipt (1-2 vakya) vivaran dein (jaise, shram kanoon kaise samajik suraksha ka ek roop hain, lekha siddhant PF trust par kaise lagu hote hain). Output ko JSON array of objects mein format karein, jisme har object mein 'topic' aur 'connection' ho.`;
+                const schema = { type: "ARRAY", items: { type: "OBJECT", properties: { "topic": { "type": "STRING" }, "connection": { "type": "STRING" } } } };
+                generateWithGemini({ prompt, setLoading: setGeneratingInterlinkages, setData: setInterlinkages, setError: setInterlinkagesError, schema });
+            };
+
+            const generatePyqs = () => {
+                if (!currentTopicDetails) return;
+                const prompt = language === 'en' ? `Generate 3 relevant UPSC EPFO Previous Year Questions (PYQs) as MCQs from the topic "${currentTopicDetails.topicName}". Each should be factual or concept-based. Provide the question, 4 options, the correct answer, the year, and a detailed "discussion" explaining why the correct option is right and others are wrong. Use single asterisks to highlight *keywords*. Format as a JSON object with a 'data' key containing an array of objects, each with 'question', 'options' (array), 'correctAnswer' (string), 'year' (string), and 'discussion' (string).` : `Topic "${currentTopicDetails.topicName}" se 3 relevant UPSC EPFO Previous Year Questions (PYQs) MCQs ke roop mein Hinglish mein generate karein. Har question factual ya concept-based hona chahiye. Question, 4 options, sahi jawab, saal, aur ek vistrit "discussion" dein jisme sahi vikalp kyon sahi hai aur anya galat kyon hain, samjhaein. *Sabhi mukhya shabdon* ko single asterisks se highlight karein. Output ko JSON object mein 'data' key ke saath format karein, jisme har object mein 'question', 'options' (array), 'correctAnswer' (string), 'year' (string), aur 'discussion' (string) ho.`;
+                const schema = { type: "OBJECT", properties: { "data": { type: "ARRAY", items: { type: "OBJECT", properties: { "question": { "type": "STRING" }, "options": { "type": "ARRAY", "items": { "type": "STRING" } }, "correctAnswer": { "type": "STRING" }, "year": { "type": "STRING" }, "discussion": {"type": "STRING"} } } } } };
+                generateWithGemini({ prompt, setLoading: setGeneratingPyqs, setData: setPyqQuestions, setError: setPyqsError, schema });
+            };
+            
+            React.useEffect(() => {
+                const firstSection = epfoSyllabus[0];
+                if (firstSection && firstSection.topics.length > 0) {
+                    const firstTopic = firstSection.topics[0];
+                    fetchTopicContent(firstTopic.id, firstTopic.name, firstSection.source);
+                }
+            }, []);
+
+            const processTextWithAsterisks = (text) => {
+                if (!text) return '';
+                return text.replace(/\*(.*?)\*/g, '<strong class="font-semibold text-sky-700">$1</strong>');
+            };
+
+            const Section = ({ title, icon, children, isGlobal = false }) => (
+                <div className={`bg-white p-5 rounded-xl shadow-md border ${isGlobal ? 'border-sky-200 bg-sky-50/50' : 'border-slate-200'}`}>
+                    <div className="flex items-center mb-4">
+                        <div className="text-sky-600">{icon}</div>
+                        <h3 className="text-xl font-bold text-slate-800 ml-3">{title}</h3>
+                    </div>
+                    <div className="space-y-4">
+                        {children}
+                    </div>
+                </div>
+            );
+
+            return (
+                <div className="flex flex-col md:flex-row h-screen bg-slate-100 font-sans">
+                    {/* Sidebar / Index */}
+                    <div className="w-full md:w-1/3 lg:w-1/4 bg-white p-4 overflow-y-auto border-r border-slate-200">
+                        <h2 className="text-2xl font-bold text-slate-800 mb-5 pb-3 border-b border-slate-200">{uiText[language].appTitle}</h2>
+                        {epfoSyllabus.map(section => (
+                            <div key={section.id} className="mb-6">
+                                <h3 className="text-lg font-semibold text-slate-700 mb-3 bg-slate-100 p-2.5 rounded-lg">{section.title}</h3>
+                                <ul className="list-none pl-2 space-y-1">
+                                    {section.topics.map(topic => (
+                                        <li key={topic.id}
+                                            className={`cursor-pointer p-2.5 rounded-lg transition-all duration-200 text-sm font-medium relative ${currentTopicDetails?.topicId === topic.id ? 'bg-sky-100 text-sky-800' : 'text-slate-600 hover:bg-slate-100'}`}
+                                            onClick={() => fetchTopicContent(topic.id, topic.name, section.source)}>
+                                            {currentTopicDetails?.topicId === topic.id && <div className="absolute left-0 top-0 h-full w-1 bg-sky-500 rounded-r-full"></div>}
+                                            <span className="ml-2">{topic.name}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Main Content Area */}
+                    <div className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">
+                        <div className="flex justify-end mb-6">
+                            <div className="flex rounded-lg shadow-sm border border-slate-200">
+                                <button onClick={() => setLanguage('en')} className={`px-4 py-2 rounded-l-lg font-semibold text-sm transition-colors ${language === 'en' ? 'bg-sky-600 text-white' : 'bg-white text-slate-700 hover:bg-slate-50'}`}>English</button>
+                                <button onClick={() => setLanguage('hi-en')} className={`px-4 py-2 rounded-r-lg font-semibold text-sm transition-colors ${language === 'hi-en' ? 'bg-sky-600 text-white' : 'bg-white text-slate-700 hover:bg-slate-50'}`}>Hinglish</button>
+                            </div>
+                        </div>
+                        
+                        <div className="space-y-6 mb-8">
+                            <Section title={uiText[language].currentAffairsTitle} icon={<NewspaperIcon />} isGlobal={true}>
+                                <button className={`w-full py-2.5 px-4 rounded-lg font-semibold text-white transition-all duration-300 transform hover:scale-[1.02] ${generatingCurrentAffairs ? 'bg-sky-400 cursor-not-allowed' : 'bg-sky-600 hover:bg-sky-700 shadow-md'}`} onClick={fetchCurrentAffairs} disabled={generatingCurrentAffairs || !currentTopicDetails}>
+                                    {generatingCurrentAffairs ? uiText[language].fetchingCurrentAffairs : uiText[language].fetchCurrentAffairs}
+                                </button>
+                                {currentAffairs.length > 0 && (
+                                    <div className="mt-4 space-y-4">
+                                        {currentAffairs.map((item, index) => (
+                                            <div key={index} className="p-4 bg-white border border-slate-200 rounded-lg">
+                                                <p className="font-bold text-sky-700">{item.title}</p>
+                                                <p className="text-sm text-slate-600 mt-2 leading-relaxed" dangerouslySetInnerHTML={{ __html: processTextWithAsterisks(item.summary) }}></p>
+                                                <p className="text-xs font-semibold text-slate-500 mt-3">{item.source}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                                {currentAffairsError && <div className="mt-4 p-3 bg-red-100 text-red-800 rounded-lg"><p className="font-bold">{uiText[language].errorTitle}</p><p>{currentAffairsError}</p></div>}
+                            </Section>
+                        </div>
+                        
+                        <hr className="my-8 border-t-2 border-slate-200" />
+
+                        {loading && ( 
+                            <div className="flex flex-col items-center justify-center h-full text-center">
+                                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-sky-600"></div>
+                                <p className="text-lg text-slate-600 mt-4">{uiText[language].loading}</p>
+                                <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl">
+                                    <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg shadow-md animate-pulse"><p className="font-semibold text-yellow-800">{uiText[language].funFact}</p><p className="text-slate-700 mt-1 italic text-sm">"{currentFact}"</p></div>
+                                    <div className="p-4 bg-sky-50 border border-sky-200 rounded-lg shadow-md animate-pulse delay-150"><p className="font-semibold text-sky-800">{uiText[language].termOfTheDay}</p><p className="text-slate-700 mt-1 text-sm"><span className="font-bold">{currentTerm?.term}:</span> {currentTerm?.definition}</p></div>
+                                    <div className="p-4 bg-green-50 border border-green-200 rounded-lg shadow-md animate-pulse delay-300"><p className="font-semibold text-green-800">{uiText[language].motivation}</p><p className="text-slate-700 mt-1 italic text-sm">"{currentQuote}"</p></div>
+                                </div>
+                            </div>
+                        )}
+                        {error && <div className="text-red-800 bg-red-100 p-4 rounded-lg shadow"><p className="font-bold">{uiText[language].errorTitle}</p><p>{error}</p></div>}
+                        {!selectedTopic && !loading && !error && <div className="flex items-center justify-center h-full text-slate-500 text-xl"><p>{uiText[language].selectTopic}</p></div>}
+
+                        {selectedTopic && !loading && !error && (
+                            <div className="space-y-6">
+                                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-800 tracking-tight">{selectedTopic.topicName}</h2>
+                                
+                                <Section title={uiText[language].beginnerExplainerTitle} icon={<BeginnerIcon />}>
+                                    <button className={`w-full py-2.5 px-4 rounded-lg font-semibold text-white transition-all duration-300 transform hover:scale-[1.02] ${generatingExplanation ? 'bg-sky-400 cursor-not-allowed' : 'bg-sky-600 hover:bg-sky-700 shadow-md'}`} onClick={generateBeginnerExplainer} disabled={generatingExplanation}>
+                                        {generatingExplanation ? uiText[language].explainingFromZero : uiText[language].explainFromZero}
+                                    </button>
+                                    {beginnerExplanation && <div className="mt-4 p-4 bg-slate-50/50 border border-slate-200 rounded-lg"><p className="text-slate-600 whitespace-pre-wrap mt-2 leading-relaxed" dangerouslySetInnerHTML={{ __html: processTextWithAsterisks(beginnerExplanation) }}></p></div>}
+                                    {explanationError && <div className="mt-4 p-3 bg-red-100 text-red-800 rounded-lg"><p className="font-bold">{uiText[language].errorTitle}</p><p>{explanationError}</p></div>}
+                                </Section>
+
+                                <Section title={uiText[language].summaryTitle} icon={<SummaryIcon />}>
+                                    <button className={`w-full py-2.5 px-4 rounded-lg font-semibold text-white transition-all duration-300 transform hover:scale-[1.02] ${generatingSummary ? 'bg-sky-400 cursor-not-allowed' : 'bg-sky-600 hover:bg-sky-700 shadow-md'}`} onClick={generateProgressiveSummary} disabled={generatingSummary}>
+                                        {generatingSummary ? uiText[language].loading : uiText[language].generateSummary}
+                                    </button>
+                                    {progressiveSummary.length > 0 && (
+                                        <div className="mt-4 p-4 bg-slate-50/50 border border-slate-200 rounded-lg">
+                                            <ul className="list-disc pl-5 text-slate-700 space-y-2 leading-relaxed">
+                                                {progressiveSummary.map((point, index) => (
+                                                    <li key={index} dangerouslySetInnerHTML={{ __html: processTextWithAsterisks(point) }}></li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    )}
+                                    {summaryError && <div className="mt-4 p-3 bg-red-100 text-red-800 rounded-lg"><p className="font-bold">{uiText[language].errorTitle}</p><p>{summaryError}</p></div>}
+                                </Section>
+
+                                <Section title={uiText[language].deepDiveTitle} icon={<DeepDiveIcon />}>
+                                    <button className={`w-full py-2.5 px-4 rounded-lg font-semibold text-white transition-all duration-300 transform hover:scale-[1.02] ${generatingDeepDive ? 'bg-sky-400 cursor-not-allowed' : 'bg-sky-600 hover:bg-sky-700 shadow-md'}`} onClick={generateDeepDive} disabled={generatingDeepDive}>{generatingDeepDive ? uiText[language].loading : uiText[language].generateDeepDive}</button>
+                                    {deepDiveContent && <div className="mt-4 p-4 bg-slate-50/50 border border-slate-200 rounded-lg"><p className="text-slate-600 whitespace-pre-wrap mt-2 leading-relaxed" dangerouslySetInnerHTML={{ __html: processTextWithAsterisks(deepDiveContent) }}></p></div>}
+                                    {deepDiveError && <div className="mt-4 p-3 bg-red-100 text-red-800 rounded-lg"><p className="font-bold">{uiText[language].errorTitle}</p><p>{deepDiveError}</p></div>}
+                                </Section>
+
+                                <Section title={uiText[language].interlinkagesTitle} icon={<LinkIcon />}>
+                                    <button className={`w-full py-2.5 px-4 rounded-lg font-semibold text-white transition-all duration-300 transform hover:scale-[1.02] ${generatingInterlinkages ? 'bg-sky-400 cursor-not-allowed' : 'bg-sky-600 hover:bg-sky-700 shadow-md'}`} onClick={generateInterlinkages} disabled={generatingInterlinkages}>{generatingInterlinkages ? uiText[language].generatingInterlinkages : uiText[language].generateInterlinkages}</button>
+                                    {interlinkages.length > 0 && <div className="mt-4 p-4 bg-slate-50/50 border border-slate-200 rounded-lg space-y-4">{interlinkages.map((item, index) => <div key={index}><h4 className="font-bold text-slate-800">{item.topic}</h4><p className="text-slate-600 leading-relaxed">{item.connection}</p></div>)}</div>}
+                                    {interlinkagesError && <div className="mt-4 p-3 bg-red-100 text-red-800 rounded-lg"><p className="font-bold">{uiText[language].errorTitle}</p><p>{interlinkagesError}</p></div>}
+                                </Section>
+                                
+                                <Section title={uiText[language].interviewQATitle} icon={<PencilIcon />}>
+                                    <button className={`w-full py-2.5 px-4 rounded-lg font-semibold text-white transition-all duration-300 transform hover:scale-[1.02] ${generatingMainsAnswer ? 'bg-sky-400 cursor-not-allowed' : 'bg-sky-600 hover:bg-sky-700 shadow-md'}`} onClick={generateInterviewAnswer} disabled={generatingMainsAnswer}>{generatingMainsAnswer ? uiText[language].loading : uiText[language].generateInterviewQA}</button>
+                                    {mainsAnswer && <div className="mt-4 p-4 bg-slate-50/50 border border-slate-200 rounded-lg"><div className="text-slate-600 whitespace-pre-wrap prose prose-sm max-w-none leading-relaxed" dangerouslySetInnerHTML={{ __html: processTextWithAsterisks(mainsAnswer.replace(/\n/g, '<br />')) }}></div></div>}
+                                    {mainsAnswerError && <div className="mt-4 p-3 bg-red-100 text-red-800 rounded-lg"><p className="font-bold">{uiText[language].errorTitle}</p><p>{mainsAnswerError}</p></div>}
+                                </Section>
+                                
+                                <Section title={uiText[language].pyqsTitle} icon={<TargetIcon />}>
+                                    <button className={`w-full py-2.5 px-4 rounded-lg font-semibold text-white transition-all duration-300 transform hover:scale-[1.02] ${generatingPyqs ? 'bg-sky-400 cursor-not-allowed' : 'bg-sky-600 hover:bg-sky-700 shadow-md'}`} onClick={generatePyqs} disabled={generatingPyqs}>{generatingPyqs ? uiText[language].loading : uiText[language].generatePyqs}</button>
+                                    {pyqQuestions.length > 0 && <div className="mt-4 space-y-4">{pyqQuestions.map((mcq, index) => <div key={index} className="p-4 bg-slate-50/50 border border-slate-200 rounded-lg"><p className="font-semibold text-slate-800 mb-2">Q{index + 1}. {mcq.question} <span className="text-xs font-medium text-slate-500">({mcq.year})</span></p><ul className="list-none pl-0 space-y-2">{mcq.options.map((option, optIndex) => <li key={optIndex} className="text-slate-600">{String.fromCharCode(65 + optIndex)}. {option}</li>)}</ul><p className="mt-3 font-bold text-emerald-700">Correct Answer: {mcq.correctAnswer}</p><div className="mt-2 p-3 bg-sky-50 border-t border-sky-200 rounded-b-lg"><h5 className="font-semibold text-sky-800 text-sm">{uiText[language].discussionAnalysis}</h5><p className="text-sm text-slate-600 mt-1" dangerouslySetInnerHTML={{ __html: processTextWithAsterisks(mcq.discussion) }}></p></div></div>)}</div>}
+                                    {pyqsError && <div className="mt-4 p-3 bg-red-100 text-red-800 rounded-lg"><p className="font-bold">{uiText[language].errorTitle}</p><p>{pyqsError}</p></div>}
+                                </Section>
+
+                                <Section title={uiText[language].handwrittenNotesTitle} icon={<NotesIcon />}>
+                                    <button className={`w-full py-2.5 px-4 rounded-lg font-semibold text-white transition-all duration-300 transform hover:scale-[1.02] ${generatingNotes ? 'bg-sky-400 cursor-not-allowed' : 'bg-sky-600 hover:bg-sky-700 shadow-md'}`} onClick={generateHandwrittenNotes} disabled={generatingNotes}>
+                                        {generatingNotes ? uiText[language].loading : uiText[language].generateNotes}
+                                    </button>
+                                    {handwrittenNotes && (
+                                        <div className="mt-4 p-4 bg-amber-50 border border-amber-200 rounded-lg">
+                                            <p className="handwritten text-lg text-slate-800 leading-relaxed whitespace-pre-wrap">{handwrittenNotes}</p>
+                                        </div>
+                                    )}
+                                    {notesError && <div className="mt-4 p-3 bg-red-100 text-red-800 rounded-lg"><p className="font-bold">{uiText[language].errorTitle}</p><p>{notesError}</p></div>}
+                                </Section>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+        };
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
